@@ -38,7 +38,7 @@ function positionTour(){
  const l=Math.max(0,rect.left-pad),t=Math.max(0,rect.top-pad-(tourStep>=2?45:0)),r=Math.min(w,rect.left+rect.width+pad),b=Math.min(h,rect.top+rect.height+pad);
  const set=(el,x,y,width,height)=>Object.assign(el.style,{left:x+'px',top:y+'px',width:Math.max(0,width)+'px',height:Math.max(0,height)+'px'});
  set($('tourShade0'),0,0,w,t);set($('tourShade1'),0,t,l,b-t);set($('tourShade2'),r,t,w-r,b-t);set($('tourShade3'),0,b,w,h-b);set($('tourFocus'),l,t,r-l,b-t);
- const card=$('tourCard');card.dataset.place=tourStep===0?'top':'bottom';
+ const card=$('tourCard');card.dataset.place=document.documentElement?.dataset?.landscapeGame==='true'?(tourStep===0&&!tourEnergyPhase?'side-left':'side-right'):(tourStep===0?'top':'bottom');
 }
 
 function beginEnergyTour(healed){
@@ -51,3 +51,4 @@ function arriveEnergyTour(healed){
  $('tourTitle').textContent='문제를 맞추면 에너지 회복! 틀리면 소모!';$('tourText').textContent='정답은 독도 에너지를 채워 주고, 오답은 에너지를 줄여요. 이제 모은 포인트로 등대를 만들어 볼까요?';
  $('tourEnergyMessage').hidden=false;$('tourNext').hidden=false;$('tourNext').textContent='다음: 등대 만들기 →';$('tourNext').onclick=()=>showTourStep(1);ui();positionTour();
 }
+

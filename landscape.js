@@ -28,7 +28,7 @@ async function tryNativeLandscape(){
 }
 gameFrame.addEventListener('load',()=>{
  updateLandscape();
- try{gameFrame.contentDocument.addEventListener('pointerdown',event=>{if(event.target.closest('#titleStart'))void tryNativeLandscape()},{passive:true})}catch{}
+ try{gameFrame.contentDocument.addEventListener('click',event=>{if(event.target.closest('#titleStart'))void tryNativeLandscape()},{passive:true})}catch{}
 });
 window.addEventListener('resize',updateLandscape);window.addEventListener('orientationchange',updateLandscape);window.visualViewport?.addEventListener('resize',updateLandscape);document.addEventListener('fullscreenchange',updateLandscape);
-updateLandscape();gameFrame.src='play.html?v=20261211-landscape'+(mobileLandscape?'&layout=landscape':'');
+updateLandscape();gameFrame.src='play.html?v=20261211-landscape2'+(mobileLandscape?'&layout=landscape':'');
